@@ -12,12 +12,12 @@ export default function Steps() {
     {
       name: "Get Your Impact Report",
       point:
-        " Review a detailed breakdown of carbon, water, and laborethics before you buy.",
+        " Review a detailed breakdown of carbon, water, and labor ethics before you buy.",
     },
   ];
 
   return (
-    <section className="bg-main p-3 px-margin-mobile md:px-margin-desktop overflow-hidden  pb-12 md:pb-24">
+    <section className="bg-main p-3 px-4 md:px-8 overflow-hidden  pb-12 md:pb-24">
       <div className="mx-auto max-w-7xl items-center gap-10 md:flex">
         <div className="w-full md:w-1/2">
           <div className="max-w-xl">
@@ -25,7 +25,7 @@ export default function Steps() {
               Transparency in Three Simple Steps.
             </h2>
 
-            <p className="mt-5 text-xm text-[#3E4D44] md:text-xl">
+            <p className="mt-5 text-sm text-[#3E4D44] md:text-xl">
               We've built the world's most accessible sustainability tool. No
               browser extension required—just paste and learn.
             </p>
@@ -33,14 +33,15 @@ export default function Steps() {
             <div className="mt-10 space-y-5">
               {invoice.map((inv, indx) => {
                 return (
-                  <div 
+                  <div
                     key={indx}
-                    className="group flex items-start gap-4 rounded-2xl border border-[#1D5B31]/10 bg-white/40 p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+                    className="group flex items-start gap-4 rounded-2xl border border-[#1D5B31]/10 bg-white/40 p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                  >
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#1D5B31] bg-t text-base font-bold text-[#1D5B31] transition-all duration-300 group-hover:bg-[#1D5B31] group-hover:text-white">
-                      1
+                      {indx + 1}
                     </div>
                     <div>
-                      <h4 className=" text-xm sm:text-xl font-semibold text-[#1D5B31]">
+                      <h4 className=" text-sm sm:text-xl font-semibold text-[#1D5B31]">
                         {inv.name}
                       </h4>
                       <p className="mt-1 text-xs sm:text-base text-[#3E4D44]">

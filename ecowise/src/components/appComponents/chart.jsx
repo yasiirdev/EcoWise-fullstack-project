@@ -1,4 +1,4 @@
-import { TrendingUp } from "lucide-react";
+import { TrendingDown, TrendingUp } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, XAxis, YAxis } from "recharts";
 
 import {
@@ -14,57 +14,69 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "../../../components/ui/chart";
-
-export const description = "A bar chart";
-
-const chartData = [
-  { month: "January", desktop: 186 },
-  { month: "February", desktop: 305 },
-  { month: "March", desktop: 237 },
- {month:"April" , desktop:200}
-];
+import { formatKg, monthLabel } from "../../lib/impact";
 
 const chartConfig = {
-  desktop: {
-    label: "Desktop",
+  carbonKg: {
+    label: "CO2e (kg)",
     color: "#22c55e",
   },
 };
 
-// Eco-friendly green gradient scale, low -> high savings
+// Eco-friendly green gradient scale, oldest -> newest month
 const BAR_COLORS = [
   "#86efac",
-  "#6ee7b7",
   "#4ade80",
   "#34d399",
   "#22c55e",
   "#10b981",
-  "#16a34a",
   "#059669",
-  "#15803d",
-  "#047857",
-  "#166534",
-  "#065f46",
 ];
 
-export default function ChartBar() {
+// Compares the current month with the previous one; lower footprint is better
+function Trend({ monthly }) {
+  const current = monthly.at(-1)?.carbonKg ?? 0;
+  const previous = monthly.at(-2)?.carbonKg ?? 0;
+
+  if (previous === 0) {
+    return (
+      <p className="text-slate-500 text-[0.7rem] sm:text-sm">
+        {current > 0
+          ? `${formatKg(current)} kg CO2e scanned this month.`
+          : "Scan products to start tracking your monthly footprint."}
+      </p>
+    );
+  }
+
+  const change = ((current - previous) / previous) * 100;
+  const isLower = change <= 0;
+  const Icon = isLower ? TrendingDown : TrendingUp;
+
   return (
-    <Card>
+    <div
+      className={`flex gap-2 leading-none font-medium text-[0.7rem] sm:text-xl ${isLower ? "text-emerald-600" : "text-red-600"}`}
+    >
+      {Math.abs(change).toFixed(1)}% {isLower ? "lower" : "higher"} than last
+      month
+      <Icon className="h-4 w-4" />
+    </div>
+  );
+}
+
+export default function ChartBar({ monthly = [] }) {
+  return (
+    <Card className="flex-1">
       <CardHeader>
-        <CardTitle className="text-[0.9rem] text-black sm:text-xl xl:text-2xl">Monthly Carbon Savings & Footprint</CardTitle>
-        <CardDescription className="text-[0.6rem] sm:text-sm xl:text-xm ">
-          Net CO2 emissions avoided vs. average consumption baseline
+        <CardTitle className="text-[0.9rem] text-black sm:text-xl xl:text-2xl">
+          Monthly Carbon Footprint
+        </CardTitle>
+        <CardDescription className="text-[0.6rem] sm:text-sm xl:text-sm">
+          Total CO2e of the products you scanned each month
         </CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
-          <BarChart accessibilityLayer data={chartData}>
-            <defs>
-              <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#34d399" stopOpacity={1} />
-                <stop offset="100%" stopColor="#059669" stopOpacity={0.85} />
-              </linearGradient>
-            </defs>
+          <BarChart accessibilityLayer data={monthly}>
             <CartesianGrid
               vertical={false}
               stroke="#d1fae5"
@@ -75,7 +87,7 @@ export default function ChartBar() {
               tickLine={false}
               tickMargin={10}
               axisLine={false}
-              tickFormatter={(value) => value.slice(0, 3)}
+              tickFormatter={monthLabel}
               stroke="#16a34a"
               fontSize={12}
             />
@@ -88,10 +100,16 @@ export default function ChartBar() {
             />
             <ChartTooltip
               cursor={{ fill: "#bbf7d0", opacity: 0.3 }}
-              content={<ChartTooltipContent hideLabel />}
+              content={
+                <ChartTooltipContent
+                  labelFormatter={(_, payload) =>
+                    payload?.[0] ? monthLabel(payload[0].payload.month) : ""
+                  }
+                />
+              }
             />
-            <Bar dataKey="desktop" fill="url(#barFill)" radius={8}>
-              {chartData.map((entry, index) => (
+            <Bar dataKey="carbonKg" radius={8}>
+              {monthly.map((entry, index) => (
                 <Cell
                   key={entry.month}
                   fill={BAR_COLORS[index % BAR_COLORS.length]}
@@ -102,13 +120,7 @@ export default function ChartBar() {
         </ChartContainer>
       </CardContent>
       <CardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex gap-2 leading-none font-medium text-emerald-600 text-[0.7rem] sm:text-xl" >
-          +16.4% higher conservation vs. previous half-year{" "}
-          <TrendingUp className="h-4 w-4" />
-        </div>
-        {/* <div className="leading-none text-muted-foreground">
-          Showing total visitors for the last 6 months
-        </div>*/}
+        <Trend monthly={monthly} />
       </CardFooter>
     </Card>
   );

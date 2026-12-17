@@ -1,0 +1,40 @@
+# MySQL for EcoWise. Values come from .env in this folder.
+# Start:  podman compose up -d      Stop: podman compose down
+name: ecowise
+
+services:
+  mysql:
+    image: docker.io/library/mysql:8.4
+    container_name: ecowise-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      # Only reachable from this computer, not from the network
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # Creates the tables automatically the first time the container starts
+      # (:Z lets the container read the file with SELinux enabled on Fedora)
+      - ./src/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro,Z
+      - ./src/db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro,Z
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "127.0.0.1",
+          "-uroot",
+          "-p${DB_ROOT_PASSWORD}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql-data:

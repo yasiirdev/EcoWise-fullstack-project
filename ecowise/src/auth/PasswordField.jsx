@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { FiEye, FiEyeOff, FiLock } from "react-icons/fi";
 
 export default function PasswordField({
@@ -8,8 +8,9 @@ export default function PasswordField({
   ...props
 }) {
   const [visible, setVisible] = useState(false);
+  const id = useId();
   return (
-    <label htmlFor="password" className="block space-y-2">
+    <label htmlFor={id} className="block space-y-2">
       <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500">
         {label}
       </span>
@@ -22,9 +23,8 @@ export default function PasswordField({
           className={`${inputClass} pl-11 pr-12`}
           type={visible ? "text" : "password"}
           placeholder={placeholder}
+          id={id}
           {...props}
-          name="password"
-          id="password"
         />
         <button
           type="button"

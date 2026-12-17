@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { setMode } from "../state/reducer/menu";
+import { clearAuthError } from "../state/reducer/auth";
 import ecoWiseImage from "../assets/login.jpg";
 import Login from "./login";
 import Registor from "./register";
@@ -10,6 +11,7 @@ export default function Form() {
   const isLogin = mode === "login";
 
   const handleNavigation = () => {
+    dispatch(clearAuthError());
     dispatch(setMode(isLogin ? "signup" : "login"));
   };
 

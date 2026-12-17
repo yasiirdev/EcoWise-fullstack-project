@@ -19,7 +19,7 @@ export default function Hero() {
           <div className="mx-auto max-w-2xl py-10 sm:py-10 lg:py-10">
             <div className="hidden sm:mb-8 sm:flex sm:justify-center">
               <div className=" capitalize relative rounded-full px-3 py-1 text-sm/6 text-gray-400 ring-1 ring-black/10 hover:ring-black/20">
-                AI-Powered substainability insights .{" "}
+                AI-Powered sustainability insights.{" "}
                 <a href="#" className="font-semibold text-indigo-400">
                   <span aria-hidden="true" className="absolute inset-0" />
                   Read more <span aria-hidden="true">&rarr;</span>
@@ -28,11 +28,11 @@ export default function Hero() {
             </div>
             <div className="text-center">
               <h1 className="text-2xl font-bold capitalize tracking-tight text-balance text-[#185E20] sm:text-6xl">
-                shop substainably.
+                shop sustainably.
               </h1>
-              <h1 className="text-x font-semibold sm:pt-3 capitalize sm:tracking-tight text-balance text-sec sm:text-5xl">
+              <h2 className="text-xl font-semibold sm:pt-3 capitalize sm:tracking-tight text-balance text-sec sm:text-5xl">
                 skip the GreenWashing.
-              </h1>
+              </h2>
               <p className="mt-3 sm:mt-8 text-xs/relaxed  font-Mon text-pretty text-gray-500   sm:text-xl/8">
                 EcoWise uses advanced AI to dissect product claims, analyze
                 environmental footprints, and recommend truly sustainable

@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export default function Field({
   inputClass,
   label,
@@ -6,8 +8,9 @@ export default function Field({
   icon: Icon,
   ...props
 }) {
+  const id = useId();
   return (
-    <label htmlFor="text" className="block space-y-2">
+    <label htmlFor={id} className="block space-y-2">
       <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500">
         {label}
       </span>
@@ -20,9 +23,8 @@ export default function Field({
           className={`${inputClass} pl-11`}
           type={type}
           placeholder={placeholder}
+          id={id}
           {...props}
-          name="text"
-          id="text"
         />
       </span>
     </label>

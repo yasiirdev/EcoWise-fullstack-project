@@ -1,0 +1,38 @@
+{
+  "name": "ecowise-bankend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "db:init": "node src/db/init.js",
+    "db:up": "podman compose up -d",
+    "db:down": "podman compose down",
+    "db:logs": "podman logs -f ecowise-mysql",
+    "db:shell": "podman exec -it ecowise-mysql sh -c 'mysql -u\"$MYSQL_USER\" -p\"$MYSQL_PASSWORD\" \"$MYSQL_DATABASE\"'",
+    "db:backup": "podman exec ecowise-mysql sh -c 'mysqldump -uroot -p\"$MYSQL_ROOT_PASSWORD\" --databases \"$MYSQL_DATABASE\"' > ecowise-backup.sql",
+    "db:restore": "podman exec -i ecowise-mysql sh -c 'mysql -uroot -p\"$MYSQL_ROOT_PASSWORD\"' < ecowise-backup.sql",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.14.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.14.0",
+  "type": "module",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.8",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0"
+  }
+}
